@@ -1,0 +1,29 @@
+- name: Setup nginx
+  hosts: myhosts
+  become: yes
+  
+  tasks:
+    - name: Install Nginx
+      dnf:
+        name: nginx
+        state: latest
+        update_cache: yes
+
+    - name: Run Nginx
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Install snapd
+      dnf:
+        name: snapd
+        state: latest
+        update_cache: yes
+
+    - name: Run snapd
+      systemd:
+        name: snapd
+        state: started
+        enabled: yes
+
